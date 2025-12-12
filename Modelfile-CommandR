@@ -1,0 +1,16 @@
+FROM command-r
+
+# --- Otimização de Hardware ---
+
+PARAMETER num_thread 6
+
+# Otimização conservadora. Command R tem camadas grandes.
+# Colocamos apenas 4 camadas na GPU para computação básica de tensores.
+PARAMETER num_gpu 4
+
+# O Command R suporta 128k, mas isso consumiria toda sua RAM de 40GB só em cache.
+# Limitamos a 16k para garantir que sobre espaço para o modelo de 22GB.
+PARAMETER num_ctx 16384
+
+# Command R tende a ser verborrágico, ajustamos a frequência.
+PARAMETER repeat_penalty 1.12

@@ -1,0 +1,17 @@
+FROM qwen2.5-coder:3b
+
+# --- Otimização de Hardware ---
+
+# 6 núcleos físicos para pré-processamento rápido.
+PARAMETER num_thread 6
+
+# Força todas as camadas para a GPU (99 é um "número mágico" para "tudo").
+# O modelo tem ~2GB, sobrando 2GB de VRAM para contexto.
+PARAMETER num_gpu 99
+
+# Contexto de 8k é seguro para caber nos 4GB de VRAM junto com o modelo.
+PARAMETER num_ctx 8192
+
+# Parâmetros de criatividade baixos para código preciso
+PARAMETER temperature 0.2
+PARAMETER top_k 20

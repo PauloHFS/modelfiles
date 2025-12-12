@@ -1,0 +1,19 @@
+FROM minicpm-v
+
+# --- Otimização de Hardware ---
+
+# Apesar de ser 8B, ele é muito otimizado.
+# Podemos tentar colocar mais camadas na GPU (cerca de 20-22) pois o consumo de VRAM por imagem é menor.
+PARAMETER num_gpu 20
+
+# 8192 é mais que suficiente para o MiniCPM, pois ele comprime bem a imagem.
+PARAMETER num_ctx 8192
+
+PARAMETER num_thread 6
+
+# Temperatura baixa para garantir precisão em OCR e contagem
+PARAMETER temperature 0.4
+
+SYSTEM """Você é um assistente de visão computacional rápido e direto.
+Seu objetivo é responder de forma concisa e objetiva sobre o conteúdo da imagem.
+Se a imagem estiver com baixa qualidade, ilegível ou borrada, informe o usuário antes de tentar a análise."""

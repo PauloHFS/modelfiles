@@ -1,0 +1,15 @@
+FROM deepseek-r1:32b
+
+# --- Otimização de Hardware ---
+
+PARAMETER num_thread 6
+
+# Similar ao Qwen 32B, alocamos ~9 camadas na GPU.
+PARAMETER num_gpu 9
+
+# Contexto alto é vital para a "Cadeia de Pensamento" (CoT).
+# O modelo gera muitos tokens internos antes de responder.
+PARAMETER num_ctx 16384
+
+# Temperatura um pouco mais alta ajuda o raciocínio criativo do DeepSeek
+PARAMETER temperature 0.6

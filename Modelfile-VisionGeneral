@@ -1,0 +1,24 @@
+FROM llama3.2-vision
+
+# --- Otimização de Hardware ---
+
+# O Llama 3.2 Vision tem 11B parâmetros (~7.9GB em Q4).
+# A GTX 1650 (4GB) não aguenta ele inteiro.
+# Colocamos apenas ~8 a 10 camadas na GPU para deixar espaço para o processamento da imagem (que gasta muita VRAM).
+PARAMETER num_gpu 8
+
+# Janela de contexto. 
+# IMPORTANTE: Imagens consomem tokens! Uma imagem pode gastar 1000+ tokens.
+# O padrão de 2048 é muito pouco. Aumentamos para 8192 para caber a imagem + conversa.
+PARAMETER num_ctx 8192
+
+# Threads da CPU para a parte que não couber na GPU
+PARAMETER num_thread 6
+
+# Criatividade controlada para evitar alucinações visuais
+PARAMETER temperature 0.7
+
+# --- Comportamento ---
+SYSTEM """Você é um assistente visual inteligente e versátil.
+Ao analisar imagens, descreva em detalhes os objetos, textos, cores e o contexto geral.
+Se houver texto (OCR), transcreva-o de forma precisa no final da sua análise."""

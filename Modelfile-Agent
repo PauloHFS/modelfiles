@@ -1,0 +1,17 @@
+FROM hermes3
+
+# --- Otimização de Hardware ---
+
+PARAMETER num_thread 6
+
+# Llama 3.1 8B tem 32 camadas e ~4.9GB (Q4).
+# Tentar colocar 20 camadas na GPU (~3GB). O resto na CPU.
+# Isso deixa a inferência bem rápida (híbrida).
+PARAMETER num_gpu 20
+
+# Contexto seguro para chamadas de função longas.
+PARAMETER num_ctx 8192
+
+# Stop words cruciais para agentes não alucinarem após o fim da ferramenta
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"

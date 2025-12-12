@@ -1,0 +1,21 @@
+# Nome do arquivo: Modelfile-CoderHeavy
+FROM qwen2.5-coder:32b
+
+# TEMPLATE: Herda o padrão do Qwen, não precisa alterar.
+
+# --- Otimização de Hardware ---
+
+# O i7-10750H tem 6 núcleos físicos. Usar mais threads que isso causa overhead.
+PARAMETER num_thread 6
+
+# A GTX 1650 tem 4GB. O modelo tem ~20GB.
+# Cada camada tem ~0.3GB. Reservamos 3GB para camadas e 1GB para sistema/display.
+# 3GB / 0.3GB = ~9 a 10 camadas na GPU. O resto vai para a DDR4.
+PARAMETER num_gpu 9
+
+# Tamanho de contexto. 16k é suficiente para muitos arquivos e mantém a RAM sob controle.
+# Se precisar ler livros inteiros, aumente para 32768 (vai consumir + RAM).
+PARAMETER num_ctx 16384
+
+# Reduz a latência de repetição
+PARAMETER repeat_penalty 1.1

@@ -1,0 +1,23 @@
+FROM qwen2.5-vl
+
+# --- Otimização de Hardware ---
+
+# Modelo de 7B (~5.5GB). Cabe quase metade na GPU, mas o contexto visual é pesado.
+# Definimos num_gpu conservador para evitar erro de "Out of Memory" quando você subir uma imagem 4K.
+PARAMETER num_gpu 15
+
+# Contexto CRÍTICO para o Qwen-VL.
+# Ele suporta até 128k, mas 16k é o ideal para sua RAM de 40GB sem ficar lento demais.
+# Isso permite ler documentos longos ou várias imagens em sequência.
+PARAMETER num_ctx 16384
+
+PARAMETER num_thread 6
+
+# Qwen tende a ser mais "seco". Ajustamos para ser mais explicativo.
+PARAMETER repetition_penalty 1.1
+
+SYSTEM """Você é um especialista em análise visual detalhada.
+Sua tarefa é descrever imagens com alta precisão, focando em composição, iluminação e elementos chave.
+Ao encontrar texto (OCR), extraia-o mantendo a formatação sempre que possível (tabelas, listas).
+Você é capaz de contar objetos e ler textos pequenos com exatidão."""
+

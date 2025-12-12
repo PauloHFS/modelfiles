@@ -1,0 +1,16 @@
+FROM dolphin-llama3
+
+# --- Otimização de Hardware ---
+
+PARAMETER num_thread 6
+
+# Se estiver usando a versão FP16 (16GB), ela não cabe na VRAM.
+# Coloque 0 ou 1 camada na GPU apenas para processar o prompt inicial.
+PARAMETER num_gpu 1
+
+# Contexto padrão
+PARAMETER num_ctx 8192
+
+# Aumentar a penalidade de frequência ajuda a evitar loops em textos criativos longos
+PARAMETER repeat_penalty 1.15
+PARAMETER temperature 0.8
