@@ -47,7 +47,7 @@ Otimizados para gerenciar o overhead de VRAM do processamento de imagem (`clip`)
 | Class | File | Base Model | Strategy (Flags) | Use Case |
 | :--- | :--- | :--- | :--- | :--- |
 | **Detail** | `Modelfile-VisionDetail` | `qwen2.5-vl` | **VRAM-Safe** (`num_ctx 16384`) | OCR, Documentos, Gráficos, 4K inputs. |
-| **General** | `Modelfile-VisionGeneral`| `llama3.2-vision`| **VRAM-Safe** (`num_ctx 8192`) | Descrição de cenas, Instruct-vision padrão. |
+| **General** | `Modelfile-VisionGeneral`| `llama3.2-vision`| **VRAM-Safe** (`num_ctx 8192`) | Descrição de cenas, Instruct-vision padrão. (Não consegui iniciar) |
 | **Fast** | `Modelfile-VisionFast` | `minicpm-v` | **GPU-Focus** (High Offload) | Webcam stream, Edge detection, OCR rápido. |
 
 ---

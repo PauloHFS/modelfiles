@@ -1,0 +1,4 @@
+.aider*
+
+# Python virtual environment
+.venv/
